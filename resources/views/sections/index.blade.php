@@ -9,37 +9,32 @@
         <a href="{{ url('/db/sections/create') }}" class="btn">+ New Section</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Slug</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($sections as $section)
-                <tr>
-                    <td>#{{ $section->id }}</td>
-                    <td>{{ $section->name }}</td>
-                    <td>{{ $section->slug }}</td>
-                    <td class="actions">
-                        <a href="{{ url('/db/sections/' . $section->id) }}" class="btn btn-secondary">View</a>
-                        <a href="{{ url('/db/sections/' . $section->id . '/edit') }}" class="btn">Edit</a>
-                        <form action="{{ url('/db/sections/' . $section->id) }}" method="POST" onsubmit="return confirm('Delete this section?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4" class="empty-state">No sections found. Click "+ New Section" to add one.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div class="card-grid">
+        @forelse ($sections as $section)
+            <div class="item-card">
+                <div class="item-header">
+                    <span class="item-id">#{{ $section->id }}</span>
+                    <div class="item-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 7h6l2 2h10v10H3z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="item-title">{{ $section->name }}</h2>
+                <p class="item-subtitle">{{ $section->slug }}</p>
+                <div class="item-actions">
+                    <a href="{{ url('/db/sections/' . $section->id) }}" class="btn btn-secondary">View</a>
+                    <a href="{{ url('/db/sections/' . $section->id . '/edit') }}" class="btn">Edit</a>
+                    <form action="{{ url('/db/sections/' . $section->id) }}" method="POST" onsubmit="return confirm('Delete this section?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <div class="empty-state-card">No sections found. Click "+ New Section" to add one.</div>
+        @endforelse
+    </div>
 
 @endsection

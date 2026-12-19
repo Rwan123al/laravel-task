@@ -33,6 +33,16 @@
                 @endif
             </span>
         </div>
+        <div class="detail-row">
+            <span class="detail-label">Tags</span>
+            <span class="detail-value">
+                @forelse($note->tags as $tag)
+                    <span class="badge badge-user">{{ $tag->name }}</span>
+                @empty
+                    <span style="color:#a05a6a;">—</span>
+                @endforelse
+            </span>
+        </div>
     </div>
 
     <div class="form-actions">

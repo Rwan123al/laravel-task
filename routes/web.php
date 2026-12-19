@@ -21,3 +21,12 @@ Route::prefix('db')->group(function () {
     Route::resource('sections', SectionController::class);
     Route::resource('notes', NoteController::class);
 });
+
+// CSS FILES
+Route::get('/css/{file}', function ($file) {
+    $path = resource_path('css/' . $file);
+    if (!file_exists($path)) {
+        abort(404);
+    }
+    return response()->file($path, ['Content-Type' => 'text/css']);
+});
