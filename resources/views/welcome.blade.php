@@ -3,66 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome · Task 2-2</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
-    <style>
-        @import url('{{ url('/css/welcome.css') }}');
-    </style>
+    <title>Welcome · Task 3-1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/welcome.css') }}">
 </head>
 <body>
 
-    <div class="petals">
-        <span class="petal petal-1"></span>
-        <span class="petal petal-2"></span>
-        <span class="petal petal-3"></span>
-        <span class="petal petal-4"></span>
-        <span class="petal petal-5"></span>
-    </div>
+    <div class="welcome-page">
 
-    <div class="welcome-card">
-        <div class="flower-wrap">
-            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-                <!-- Stem -->
-                <path d="M60 150 Q58 110 60 80" stroke="#6B9E7A" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <!-- Left Leaf -->
-                <path d="M60 120 Q35 110 30 125 Q45 130 60 120" fill="#7DB88A"/>
-                <!-- Right Leaf -->
-                <path d="M60 100 Q85 90 90 105 Q75 110 60 100" fill="#6B9E7A"/>
-                <!-- Flower Petals -->
-                <circle cx="60" cy="60" r="12" fill="#F5C6D8"/>
-                <circle cx="60" cy="38" r="10" fill="#F5C6D8"/>
-                <circle cx="60" cy="82" r="10" fill="#F5C6D8"/>
-                <circle cx="38" cy="60" r="10" fill="#F5C6D8"/>
-                <circle cx="82" cy="60" r="10" fill="#F5C6D8"/>
-                <circle cx="45" cy="45" r="9" fill="#FDE6EE"/>
-                <circle cx="75" cy="45" r="9" fill="#FDE6EE"/>
-                <circle cx="45" cy="75" r="9" fill="#FDE6EE"/>
-                <circle cx="75" cy="75" r="9" fill="#FDE6EE"/>
-                <!-- Flower Center -->
-                <circle cx="60" cy="60" r="8" fill="#C26B8A"/>
-            </svg>
+        <div class="welcome-content">
+            <span class="eyebrow">Laravel Task 3-1</span>
+
+            <h1>Notes<br><em>Controller</em></h1>
+
+            <p class="lead">
+                MVC &amp; CRUD Operations — a read-only interface for managing notes.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-number">07</span>
+                    <span class="info-label">Methods</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-number">02</span>
+                    <span class="info-label">Routes</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-number">02</span>
+                    <span class="info-label">Views</span>
+                </div>
+            </div>
+
+            <a href="{{ url('/dashboard') }}" class="enter-btn">
+                Enter Dashboard
+                <span class="btn-arrow">→</span>
+            </a>
+
+            <p class="footer">Backend Laravel · Level 1</p>
         </div>
 
-        <span class="tagline">Get Alpha Bit</span>
-
-        <h1>Welcome <span>Back</span></h1>
-
-        <p class="subtitle">
-            Welcome to the Notes Management Application
-        </p>
-
-        <p class="task-info">
-            Laravel Task 2-2 · Relationships & Seeders
-        </p>
-
-        <a href="{{ url('/dashboard') }}" class="cta-btn">
-            GO TO DASHBOARD
-            <span class="arrow">→</span>
-        </a>
-
-        <div class="footer-note">
-            Backend Laravel · Level 1
+        <div class="welcome-visual">
+            <div class="visual-circle">
+                <div class="visual-card">
+                    <div class="visual-header">
+                        <span class="visual-dot"></span>
+                        <span class="visual-dot"></span>
+                        <span class="visual-dot"></span>
+                    </div>
+                    <div class="visual-body">
+                        <div class="code-line"><span class="code-key">class</span> <span class="code-class">NoteController</span></div>
+                        <div class="code-line"><span class="code-brace">{</span></div>
+                        <div class="code-line indent"><span class="code-key">public function</span> <span class="code-method">index</span>()</div>
+                        <div class="code-line indent"><span class="code-key">public function</span> <span class="code-method">show</span>()</div>
+                        <div class="code-line"><span class="code-brace">}</span></div>
+                    </div>
+                </div>
+            </div>
         </div>
+
     </div>
 
 </body>

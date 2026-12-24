@@ -1,8 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\SectionController;
 use App\Http\Controllers\NoteController;
 
 // WELCOME PAGE
@@ -15,12 +13,9 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 });
 
-// TASK 2-1 CRUD ROUTES
-Route::prefix('db')->group(function () {
-    Route::resource('users', UserController::class);
-    Route::resource('sections', SectionController::class);
-    Route::resource('notes', NoteController::class);
-});
+// TASK 3-1: NOTES READ ROUTES
+Route::get('/notes', [NoteController::class, 'index'])->name('notes.index');
+Route::get('/notes/{note}', [NoteController::class, 'show'])->name('notes.show');
 
 // CSS FILES
 Route::get('/css/{file}', function ($file) {

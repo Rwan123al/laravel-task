@@ -12,10 +12,6 @@
             <span class="detail-value">#{{ $note->id }}</span>
         </div>
         <div class="detail-row">
-            <span class="detail-label">User ID</span>
-            <span class="detail-value">#{{ $note->user_id }}</span>
-        </div>
-        <div class="detail-row">
             <span class="detail-label">Title</span>
             <span class="detail-value">{{ $note->title }}</span>
         </div>
@@ -39,15 +35,14 @@
                 @forelse($note->tags as $tag)
                     <span class="badge badge-user">{{ $tag->name }}</span>
                 @empty
-                    <span style="color:#a05a6a;">—</span>
+                    <span style="color:#C26B8A;">—</span>
                 @endforelse
             </span>
         </div>
     </div>
 
     <div class="form-actions">
-        <a href="{{ url('/db/notes/' . $note->id . '/edit') }}" class="btn">Edit</a>
-        <a href="{{ url('/db/notes') }}" class="btn btn-secondary">Back to List</a>
+        <a href="{{ url('/notes') }}" class="btn btn-secondary">Back to List</a>
     </div>
 
 @endsection

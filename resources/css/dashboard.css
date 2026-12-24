@@ -1,6 +1,8 @@
 .dashboard-header {
     text-align: center;
-    margin-bottom: 48px;
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 2;
 }
 
 .dashboard-badge {
@@ -8,118 +10,136 @@
     font-size: 10px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: #C26B8A;
+    color: #F2CC8F;
     padding: 8px 22px;
-    border: 1.5px solid rgba(194, 107, 138, 0.4);
+    border: 1.5px solid rgba(242, 204, 143, 0.4);
     border-radius: 999px;
     margin-bottom: 22px;
     font-weight: 600;
-    background: rgba(194, 107, 138, 0.05);
+    background: rgba(242, 204, 143, 0.05);
 }
 
 .dashboard-header h1 {
-    font-size: 46px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    font-weight: 400;
+    color: #F4F1DE;
     margin-bottom: 14px;
     letter-spacing: -1px;
+    line-height: 1;
 }
 
 .dashboard-header h1 em {
     font-style: italic;
-    color: #C26B8A;
+    color: #E07A5F;
 }
 
 .dashboard-subtitle {
-    color: #7A4A5E;
+    color: #F4F1DE;
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 0.6px;
+    opacity: 0.7;
 }
 
-/* ===== CARDS GRID ===== */
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+    min-height: 300px;
 }
 
-/* ===== CARD ===== */
 .dashboard-card {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     text-decoration: none;
     color: inherit;
-    background: #FFFDFD;
-    border: 1px solid rgba(219, 152, 178, 0.25);
-    border-radius: 24px;
-    padding: 32px 28px;
+    background: rgba(224, 122, 95, 0.06);
+    border: 2px solid rgba(224, 122, 95, 0.3);
+    padding: 28px;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
     overflow: hidden;
-    animation: softRise 0.6s ease-out backwards;
+    animation: fadeIn 0.6s ease-out;
+    box-shadow:
+        0 0 0 1px rgba(242, 204, 143, 0.1),
+        0 0 60px rgba(224, 122, 95, 0.15),
+        inset 0 0 50px rgba(224, 122, 95, 0.05);
 }
 
-.dashboard-card:nth-child(1) { animation-delay: 0.05s; }
-.dashboard-card:nth-child(2) { animation-delay: 0.15s; }
-.dashboard-card:nth-child(3) { animation-delay: 0.25s; }
-
-@keyframes softRise {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .dashboard-card::before {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -50%;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(194, 107, 138, 0.15), transparent 70%);
-    transition: all 0.6s ease;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 204, 143, 0.15);
+    animation: spinSlow 20s linear infinite;
     pointer-events: none;
 }
 
-.dashboard-card:hover::before {
-    top: -30%;
-    right: -30%;
-    width: 300px;
-    height: 300px;
+.dashboard-card::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    border: 1px solid rgba(224, 122, 95, 0.1);
+    animation: spinSlow 30s linear infinite reverse;
+    pointer-events: none;
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 .dashboard-card:hover {
-    border-color: #C26B8A;
-    transform: translateY(-6px);
+    border-color: #E07A5F;
+    transform: scale(1.05);
     box-shadow:
-        0 24px 50px -15px rgba(194, 107, 138, 0.3),
-        0 0 0 1px rgba(194, 107, 138, 0.1);
+        0 0 0 1px rgba(242, 204, 143, 0.2),
+        0 0 120px rgba(224, 122, 95, 0.4),
+        inset 0 0 80px rgba(224, 122, 95, 0.1);
 }
 
-/* ===== ICON ===== */
 .card-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #FDE6EE, #F5C6D8);
-    border: 1px solid rgba(194, 107, 138, 0.2);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(224, 122, 95, 0.15);
+    border: 1.5px solid rgba(224, 122, 95, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     transition: all 0.4s ease;
     position: relative;
     z-index: 1;
 }
 
 .dashboard-card:hover .card-icon {
-    background: linear-gradient(145deg, #C26B8A, #A84E6E);
-    transform: scale(1.08);
+    background: #E07A5F;
+    border-color: #E07A5F;
+    transform: scale(1.1);
 }
 
 .card-icon svg {
-    width: 28px;
-    height: 28px;
-    stroke: #C26B8A;
+    width: 24px;
+    height: 24px;
+    stroke: #E07A5F;
     fill: none;
     stroke-width: 1.6;
     stroke-linecap: round;
@@ -128,38 +148,37 @@
 }
 
 .dashboard-card:hover .card-icon svg {
-    stroke: #FFFDFD;
+    stroke: #1B2A41;
 }
 
-/* ===== CONTENT ===== */
 .card-content {
     position: relative;
     z-index: 1;
-    flex: 1;
 }
 
 .card-content h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
     font-weight: 400;
-    color: #4A2C3A;
-    margin-bottom: 8px;
+    color: #F4F1DE;
+    margin-bottom: 6px;
     letter-spacing: -0.5px;
+    line-height: 1;
 }
 
 .card-content p {
-    color: #7A4A5E;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0 0 20px;
+    color: #F4F1DE;
+    opacity: 0.7;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 14px;
 }
 
-/* ===== LINK ===== */
 .card-link {
-    color: #C26B8A;
+    color: #F2CC8F;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
@@ -173,31 +192,36 @@
 }
 
 .dashboard-card:hover .card-link {
-    color: #A84E6E;
+    color: #E07A5F;
 }
 
 .dashboard-card:hover .card-link::after {
     transform: translateX(6px);
 }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     .dashboard-header h1 {
-        font-size: 34px;
+        font-size: 42px;
     }
     .dashboard-card {
-        padding: 24px 22px;
+        width: 220px;
+        height: 220px;
+        padding: 24px;
     }
     .card-icon {
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 12px;
     }
     .card-icon svg {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
     }
     .card-content h2 {
         font-size: 24px;
     }
+    .card-content p {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
 }
-
