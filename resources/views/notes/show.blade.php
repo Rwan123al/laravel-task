@@ -35,13 +35,14 @@
                 @forelse($note->tags as $tag)
                     <span class="badge badge-user">{{ $tag->name }}</span>
                 @empty
-                    <span style="color:#C26B8A;">—</span>
+                    <span style="color:#F2CC8F;">—</span>
                 @endforelse
             </span>
         </div>
     </div>
 
     <div class="form-actions">
+        <a href="{{ url('/notes/' . $note->id . '/edit') }}" class="btn">Edit</a>
         <a href="{{ url('/notes') }}" class="btn btn-secondary">Back to List</a>
     </div>
 

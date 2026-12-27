@@ -10,20 +10,21 @@
     font-size: 10px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: #F2CC8F;
+    color: #F5F5F0;
     padding: 8px 22px;
-    border: 1.5px solid rgba(242, 204, 143, 0.4);
+    border: 1.5px solid rgba(245, 245, 240, 0.4);
     border-radius: 999px;
     margin-bottom: 22px;
     font-weight: 600;
-    background: rgba(242, 204, 143, 0.05);
+    background: rgba(245, 245, 240, 0.06);
+    box-shadow: 0 0 20px rgba(245, 245, 240, 0.2);
 }
 
 .dashboard-header h1 {
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 56px;
-    font-weight: 400;
-    color: #F4F1DE;
+    font-weight: 700;
+    color: #F5F5F0;
     margin-bottom: 14px;
     letter-spacing: -1px;
     line-height: 1;
@@ -31,11 +32,12 @@
 
 .dashboard-header h1 em {
     font-style: italic;
-    color: #E07A5F;
+    color: #C8D4E8;
+    text-shadow: 0 0 20px rgba(200, 212, 232, 0.5);
 }
 
 .dashboard-subtitle {
-    color: #F4F1DE;
+    color: #F5F5F0;
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 0.6px;
@@ -49,13 +51,14 @@
     margin-top: 20px;
     position: relative;
     z-index: 2;
-    min-height: 300px;
+    min-height: 380px;
 }
 
+/* ===== بطاقة Notes على شكل زحل ===== */
 .dashboard-card {
     position: relative;
-    width: 260px;
-    height: 260px;
+    width: 220px;
+    height: 220px;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
@@ -64,16 +67,17 @@
     text-align: center;
     text-decoration: none;
     color: inherit;
-    background: rgba(224, 122, 95, 0.06);
-    border: 2px solid rgba(224, 122, 95, 0.3);
+    background:
+        radial-gradient(circle at 35% 35%, #F5E8C0 0%, #E8D4A0 40%, #C4A870 80%, #8A7A4A 100%);
+    border: none;
     padding: 28px;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
+    overflow: visible;
     animation: fadeIn 0.6s ease-out;
     box-shadow:
-        0 0 0 1px rgba(242, 204, 143, 0.1),
-        0 0 60px rgba(224, 122, 95, 0.15),
-        inset 0 0 50px rgba(224, 122, 95, 0.05);
+        0 0 40px 10px rgba(245, 232, 192, 0.25),
+        0 0 80px 20px rgba(245, 232, 192, 0.1),
+        inset -20px -20px 40px rgba(0, 0, 0, 0.4);
 }
 
 @keyframes fadeIn {
@@ -81,65 +85,110 @@
     to { opacity: 1; transform: scale(1); }
 }
 
+/* حلقة زحل الأولى */
 .dashboard-card::before {
     content: '';
     position: absolute;
-    inset: -8px;
+    width: 340px;
+    height: 340px;
     border-radius: 50%;
-    border: 1px solid rgba(242, 204, 143, 0.15);
-    animation: spinSlow 20s linear infinite;
+    border: 3px solid rgba(245, 232, 192, 0.55);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg) scaleY(0.28);
+    box-shadow:
+        0 0 15px rgba(245, 232, 192, 0.4),
+        inset 0 0 15px rgba(245, 232, 192, 0.3);
     pointer-events: none;
+    animation: ringRotate 30s linear infinite;
 }
 
+/* حلقة زحل الثانية */
 .dashboard-card::after {
     content: '';
     position: absolute;
-    inset: -18px;
+    width: 420px;
+    height: 420px;
     border-radius: 50%;
-    border: 1px solid rgba(224, 122, 95, 0.1);
-    animation: spinSlow 30s linear infinite reverse;
+    border: 2px solid rgba(245, 232, 192, 0.3);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg) scaleY(0.28);
+    box-shadow: 0 0 20px rgba(245, 232, 192, 0.2);
+    pointer-events: none;
+    animation: ringRotate 45s linear infinite reverse;
+}
+
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotate(-25deg) scaleY(0.28) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(-25deg) scaleY(0.28) rotate(360deg); }
+}
+
+/* خطوط زحل */
+.dashboard-card-inner-lines {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        linear-gradient(180deg,
+            transparent 0%,
+            rgba(180, 150, 100, 0.25) 20%,
+            transparent 30%,
+            rgba(200, 170, 120, 0.3) 45%,
+            transparent 55%,
+            rgba(160, 130, 80, 0.25) 70%,
+            transparent 85%,
+            rgba(180, 150, 100, 0.2) 95%,
+            transparent 100%
+        );
     pointer-events: none;
 }
 
-@keyframes spinSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.dashboard-card:hover {
+    transform: scale(1.06);
+    box-shadow:
+        0 0 60px 15px rgba(245, 232, 192, 0.35),
+        0 0 120px 30px rgba(245, 232, 192, 0.15),
+        inset -20px -20px 40px rgba(0, 0, 0, 0.4);
 }
 
-.dashboard-card:hover {
-    border-color: #E07A5F;
-    transform: scale(1.05);
+.dashboard-card:hover::before {
+    border-color: rgba(245, 232, 192, 0.8);
     box-shadow:
-        0 0 0 1px rgba(242, 204, 143, 0.2),
-        0 0 120px rgba(224, 122, 95, 0.4),
-        inset 0 0 80px rgba(224, 122, 95, 0.1);
+        0 0 25px rgba(245, 232, 192, 0.6),
+        inset 0 0 20px rgba(245, 232, 192, 0.4);
+}
+
+.dashboard-card:hover::after {
+    border-color: rgba(245, 232, 192, 0.5);
+    box-shadow: 0 0 30px rgba(245, 232, 192, 0.35);
 }
 
 .card-icon {
-    width: 56px;
-    height: 56px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
-    background: rgba(224, 122, 95, 0.15);
-    border: 1.5px solid rgba(224, 122, 95, 0.35);
+    background: rgba(26, 20, 10, 0.15);
+    border: 1.5px solid rgba(26, 20, 10, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     transition: all 0.4s ease;
     position: relative;
     z-index: 1;
 }
 
 .dashboard-card:hover .card-icon {
-    background: #E07A5F;
-    border-color: #E07A5F;
+    background: #1A1A1A;
+    border-color: #1A1A1A;
     transform: scale(1.1);
 }
 
 .card-icon svg {
-    width: 24px;
-    height: 24px;
-    stroke: #E07A5F;
+    width: 22px;
+    height: 22px;
+    stroke: #1A1A1A;
     fill: none;
     stroke-width: 1.6;
     stroke-linecap: round;
@@ -148,7 +197,7 @@
 }
 
 .dashboard-card:hover .card-icon svg {
-    stroke: #1B2A41;
+    stroke: #F5E8C0;
 }
 
 .card-content {
@@ -157,32 +206,32 @@
 }
 
 .card-content h2 {
-    font-family: 'Instrument Serif', serif;
-    font-size: 26px;
-    font-weight: 400;
-    color: #F4F1DE;
-    margin-bottom: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-bottom: 4px;
     letter-spacing: -0.5px;
     line-height: 1;
 }
 
 .card-content p {
-    color: #F4F1DE;
-    opacity: 0.7;
-    font-size: 12px;
-    line-height: 1.5;
-    margin: 0 0 14px;
+    color: #1A1A1A;
+    opacity: 0.75;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 0 0 12px;
 }
 
 .card-link {
-    color: #F2CC8F;
-    font-size: 11px;
+    color: #1A1A1A;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 1.8px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     transition: all 0.3s ease;
 }
 
@@ -192,7 +241,7 @@
 }
 
 .dashboard-card:hover .card-link {
-    color: #E07A5F;
+    color: #000000;
 }
 
 .dashboard-card:hover .card-link::after {
@@ -200,28 +249,12 @@
 }
 
 @media (max-width: 600px) {
-    .dashboard-header h1 {
-        font-size: 42px;
-    }
-    .dashboard-card {
-        width: 220px;
-        height: 220px;
-        padding: 24px;
-    }
-    .card-icon {
-        width: 48px;
-        height: 48px;
-        margin-bottom: 12px;
-    }
-    .card-icon svg {
-        width: 22px;
-        height: 22px;
-    }
-    .card-content h2 {
-        font-size: 24px;
-    }
-    .card-content p {
-        font-size: 11px;
-        margin-bottom: 12px;
-    }
+    .dashboard-header h1 { font-size: 42px; }
+    .dashboard-card { width: 180px; height: 180px; padding: 20px; }
+    .dashboard-card::before { width: 280px; height: 280px; }
+    .dashboard-card::after { width: 340px; height: 340px; }
+    .card-icon { width: 42px; height: 42px; margin-bottom: 10px; }
+    .card-icon svg { width: 18px; height: 18px; }
+    .card-content h2 { font-size: 20px; }
+    .card-content p { font-size: 10px; margin-bottom: 10px; }
 }
